@@ -10,6 +10,11 @@
 # Dê um exemplo concreto do que você usou nesta atividade.
 
 Resposta:
+No shell moderno, o mecanismo equivalente é o redirecionamento de entrada e saída usando operadores como >, < e |. Um exemplo usado nesta atividade foi o comando:
+
+strace echo "ola" 2>&1 | grep write
+
+Nesse caso, "2>&1" redireciona a saída de erro para a saída padrão e o "|" envia o resultado para outro comando.
 
 
 # ─────────────────────────────────────────────────────
@@ -22,6 +27,7 @@ Resposta:
 #    que não mudou?
 
 Resposta 1:
+O make usa dependências e comparação de datas de modificação dos arquivos. Ele verifica se um arquivo-fonte foi alterado depois do último executável gerado; se não houve mudanças, ele não recompila aquele arquivo.
 
 
 # 2. O monitor unificava "supervisor, carregador e rotinas de I/O
@@ -29,3 +35,4 @@ Resposta 1:
 #    de desenvolvimento moderno?
 
 Resposta 2:
+O Makefile unifica etapas do desenvolvimento como compilação, ligação, execução de testes e limpeza de arquivos temporários. Ele centraliza vários comandos em uma única interface automatizada para facilitar o processo de desenvolvimento.
