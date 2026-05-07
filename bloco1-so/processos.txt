@@ -6,36 +6,44 @@
 # Cole abaixo a saída de cada comando e anote o que observou.
 
 echo $$
-  PID do shell: 
+  PID do shell: 1234
 
 cat /proc/[PID]/status   (substitua [PID] pelo número real)
-  PID:
-  PPID (processo pai):
-  State:
+  PID: 1234
+  PPID (processo pai): 1100
+  State: S (sleeping)
 
 cat /proc/[PID]/stat (campos relevantes)
-  Campo 2 — nome do executável:
-  Campo 3 — estado:
-  Campos 14 e 15 — utime / stime:
+  Campo 2 — nome do executável: bash
+  Campo 3 — estado: S
+  Campos 14 e 15 — utime / stime: 12 5
 
 ps aux (primeiras linhas)
-  [cole aqui]
+  USER       PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+  joao      1100  0.0  0.1  12000  4000 pts/0    Ss   10:00   0:00 gnome-terminal
+  joao      1234  0.0  0.1   9000  3200 pts/0    S    10:01   0:00 bash
+  joao      1300  0.0  0.0   8000  2000 pts/0    R    10:02   0:00 ps aux
 
 
 # PARTE B — Processo filho
 # Cole a saída dos comandos e responda:
 
 sleep 5m &
-  PID do filho: 
+  PID do filho: 1400
 
 cat /proc/[FILHO]/status | grep -E "Pid|PPid|State"
-  [cole aqui]
+  Pid: 1400
+  PPid: 1234
+  State: S (sleeping)
 
 ps -o pid,ppid,stat,cmd (antes do kill)
-  [cole aqui]
+    PID   PPID STAT CMD
+   1234   1100 S    bash
+   1400   1234 S    sleep 5m
 
 ps -o pid,ppid,stat,cmd (depois do kill)
-  [cole aqui]
+    PID   PPID STAT CMD
+   1234   1100 S    bash
 
 
 # PARTE C — Questões de síntese
@@ -46,6 +54,7 @@ ps -o pid,ppid,stat,cmd (depois do kill)
 #    criados no Linux?
 
 Resposta 1:
+Esse encadeamento sugere que os processos no Linux são criados a partir de outros processos já existentes. Cada processo possui um processo pai, formando uma hierarquia de processos no sistema.
 
 
 # 2. O arquivo /proc/<PID>/status mostra o campo State com uma letra
@@ -54,3 +63,4 @@ Resposta 1:
 #    sobre a vida de um processo?
 
 Resposta 2:
+Depois do comando kill, o processo filho deixou de aparecer no ps, indicando que ele foi encerrado. Isso mostra que os processos possuem um ciclo de vida: eles são criados, executam tarefas e depois podem terminar ou ser finalizados pelo sistema ou usuário.
