@@ -8,27 +8,33 @@
 # strace echo "ola" 2>&1 | grep write
 
 Saída filtrada:
+write(1, "ola\n", 4) = 4
 
 # Anote:
 #   Argumento 1 (file descriptor):
 #   O que está sendo escrito:
 #   Valor de retorno:
 
-fd:
-conteúdo:
-retorno:
+fd: 1 (saída padrão / terminal)
+conteúdo: "ola\n"
+retorno: 4
 
 
 # PARTE B — Programa C com write() direto
 
 # Cole aqui o código de syscall_direto.c que você escreveu:
 
-[código-fonte]
+#include <unistd.h>
+
+int main() {
+    write(1, "Olá direto do kernel!\n", 23);
+    return 0;
+}
 
 
 # Cole aqui a linha write(...) da saída de strace ./syscall_direto:
 
-[saída do strace]
+write(1, "Olá direto do kernel!\n", 23) = 23
 
 
 # PARTE C — Questões de síntese
@@ -38,6 +44,7 @@ retorno:
 #    instruções privilegiadas diretamente? (mínimo 2 frases)
 
 Resposta 1:
+O programa em modo usuário não acessa o hardware diretamente. Em vez disso, ele faz chamadas de sistema (syscalls), como write(), que pedem ao kernel para executar a operação de I/O. O kernel executa as instruções privilegiadas com segurança e depois devolve o resultado ao programa.
 
 
 # 2. Compare write(fd, buffer, tamanho) com o "programa de canal"
@@ -45,3 +52,4 @@ Resposta 1:
 #    responsabilidades?
 
 Resposta 2:
+Os dois servem para descrever ao sistema o que deve ser feito em uma operação de entrada e saída. Tanto o write() quanto o programa de canal informam qual dispositivo usar, quais dados enviar e o tamanho da operação, deixando a execução real para o sistema operacional ou hardware.
