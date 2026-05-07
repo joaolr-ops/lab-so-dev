@@ -6,7 +6,10 @@
 # Quantas linhas tem soma.i? O que o pré-processador expandiu?
 
 Linhas em soma.i:
+aproximadamente 700 a 1000 linhas
+
 Observação:
+O pré-processador expandiu bibliotecas como stdio.h, macros e diretivas #include, gerando um arquivo muito maior que o código original.
 
 
 # FASE 2 — Assembly (gcc -S)
@@ -15,28 +18,51 @@ Observação:
 
 Trecho de soma.s:
 
+main:
+	pushq	%rbp
+	movq	%rsp, %rbp
+	movl	$5, %edx
+	movl	$3, %eax
+	addl	%edx, %eax
+	movl	%eax, %esi
+	leaq	.LC0(%rip), %rdi
+	call	printf@PLT
+
 Explicação:
+- pushq %rbp: salva o ponteiro da base da pilha.
+- movq %rsp, %rbp: cria a estrutura da função na pilha.
+- movl $5, %edx: coloca o valor 5 em um registrador.
+- movl $3, %eax: coloca o valor 3 em outro registrador.
+- addl %edx, %eax: soma os dois valores.
+- movl %eax, %esi: prepara o resultado para o printf.
+- leaq .LC0(%rip), %rdi: carrega o endereço da string de formatação.
+- call printf@PLT: chama a função printf.
 
 
 # FASE 3 — Código objeto (gcc -c)
 # Cole a saída de: file soma.o
 
 file soma.o:
+soma.o: ELF 64-bit LSB relocatable, x86-64, version 1 (SYSV), not stripped
 
 # Cole a saída de: nm soma.o
 
 nm soma.o:
+0000000000000000 T main
+                 U printf
 
 # Quais símbolos aparecem? O que significa o marcador "U" ao lado
 # de printf?
 
 Observação sobre nm:
+O símbolo main aparece definido no arquivo objeto. O marcador "U" em printf significa "undefined", indicando que a função ainda não foi encontrada e será resolvida pelo ligador usando bibliotecas do sistema.
 
 
 # FASE 4 — Ligação (gcc soma.o -o soma)
 # O que mudou após a ligação? Execute ./soma e registre a saída.
 
 Saída de ./soma:
+A soma é 8
 
 
 # QUESTÕES DE SÍNTESE
@@ -46,9 +72,11 @@ Saída de ./soma:
 #    faz com esse símbolo?
 
 Resposta 1:
+Esse problema apareceu na parte da apresentação sobre ligação de programas e símbolos externos. O ligador procura a implementação real de printf nas bibliotecas do sistema e conecta o programa a essa função.
 
 
 # 2. Compare soma.i com soma.s: qual das duas saídas é análoga
 #    ao "código objeto" do montador histórico? Justifique.
 
 Resposta 2:
+O arquivo soma.s é mais parecido com o código objeto do montador histórico, porque ele já representa instruções em linguagem assembly próximas do código de máquina. Já o soma.i ainda é código C expandido pelo pré-processador.
